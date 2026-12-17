@@ -1,7 +1,15 @@
-# Twitch · Project index
+# Twitch discovery · Start with the search flow
 
-The runnable frontend lives in [twitchfe](https://github.com/thechenyuzhang/twitchfe). This repository currently holds only this project index.
+**[Open the client](https://github.com/thechenyuzhang/twitchfe)** · [Request helpers](https://github.com/thechenyuzhang/twitchfe/blob/main/src/utils.js) · [Mocked tests](https://github.com/thechenyuzhang/twitchfe/blob/main/src/App.test.js)
 
-If you are tracing a search, begin with [the frontend request helpers](https://github.com/thechenyuzhang/twitchfe/blob/main/src/utils.js). The interface resolves a game name to an ID before looking for related content. A search that finds no game should stop before the second request.
+Searching for a game involves two decisions. Can a name be resolved to a game ID? If it can, which streams, clips and videos belong to that game?
 
-The client expects a separate HTTP service for authentication, favorites and recommendations. This repository contains no server implementation, streaming data or deployment configuration. The frontend README explains how to check the request flow with mocked responses.
+| Input | Requests the client should send |
+| --- | --- |
+| Blank name | None |
+| Unknown name | One game lookup |
+| Matching name | A game lookup followed by a content search |
+
+An empty list after the first request is a valid outcome. Sending an empty ID to the second endpoint would make a missing game harder to distinguish from a game with no content.
+
+This is the project index. The linked frontend contains the runnable exercise. The account, favorites and recommendation services are separate dependencies.
